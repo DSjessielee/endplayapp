@@ -914,7 +914,7 @@
               </div>
               <div id="mit-setup-edit-btns" style="display:none;gap:6px;">
                 <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px;" onclick="mitchellEditSetup()">Edit Game Setup</button>
-                <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="mitchellCancelSetup()">Cancel Game</button>
+                <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="mitchellCancelSetup()">Cancel Game</button>
               </div>
               <div style="display:flex;gap:6px;">
                 <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px;" onclick="openSaveMatchModal('mitchell')">Save</button>
@@ -1030,7 +1030,7 @@
               <button class="btn-analyze" style="margin-top:8px;width:100%;font-size:0.88rem;padding:10px;" onclick="swStartTournament()">Start Tournament</button>
               <div style="display:flex;gap:6px;margin-top:6px;">
                 <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;" onclick="swEditSetup()">Edit Game Setup</button>
-                <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;" onclick="swCancelSetup()">Cancel</button>
+                <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="swCancelSetup()">Cancel</button>
               </div>
             </div>
           </div>
@@ -1063,7 +1063,7 @@
                   <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px 2px;color:#27ae60;border-color:#27ae60;" id="sw-finish-btn" onclick="swFinish()">Finish</button>
                   <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px 2px;" onclick="swNewGame()">New</button>
                 </div>
-                <button class="btn-clear" style="width:100%;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="swCancelGame()">Cancel Game &amp; Edit Setup</button>
+                <button class="btn-clear" style="width:100%;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="swCancelGame()">Cancel Game &amp; Edit Setup</button>
               </div>
             </div>
             <div id="sw-completed-banner" class="match-card" style="display:none;background:#e8f5e9;border-color:#27ae60;padding:12px;text-align:center;">
@@ -1148,7 +1148,7 @@
               <button class="btn-analyze" style="margin-top:8px;width:100%;font-size:0.88rem;padding:10px;" onclick="rrStartTournament()">Start Tournament</button>
               <div style="display:flex;gap:6px;margin-top:6px;">
                 <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;" onclick="rrEditSetup()">Edit Game Setup</button>
-                <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;" onclick="rrCancelSetup()">Cancel</button>
+                <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="rrCancelSetup()">Cancel</button>
               </div>
             </div>
           </div>
@@ -1180,7 +1180,7 @@
                   <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px 2px;color:#27ae60;border-color:#27ae60;" id="rr-finish-btn" onclick="rrFinish()">Finish</button>
                   <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px 2px;" onclick="rrNewGame()">New</button>
                 </div>
-                <button class="btn-clear" style="width:100%;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="rrCancelGame()">Cancel Game &amp; Edit Setup</button>
+                <button class="btn-clear" style="width:100%;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="rrCancelGame()">Cancel Game &amp; Edit Setup</button>
               </div>
             </div>
             <div id="rr-completed-banner" class="match-card" style="display:none;background:#e8f5e9;border-color:#27ae60;padding:12px;text-align:center;">
@@ -1258,6 +1258,7 @@
               </div>
               <div id="dup-team-boards"></div>
               <button id="dup-team-submit-btn" class="btn-analyze" style="width:100%;margin-top:10px;font-size:0.88rem;padding:10px;" onclick="dupSharedTeamSave()">Submit Scores</button>
+              <button id="dup-team-cancel-btn" class="btn-clear" style="display:none;width:100%;margin-top:8px;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="dupSharedCancelMatch()">Cancel Match &amp; Edit Setup</button>
             </div>
             <!-- Full results after completion -->
             <div id="dup-shared-results-card" class="match-card" style="display:none;">
@@ -1306,7 +1307,7 @@
             <button class="btn-analyze" style="margin-top:8px;width:100%;font-size:0.88rem;padding:10px;" onclick="gtStartGame()">Start Game</button>
             <div style="display:flex;gap:6px;margin-top:6px;">
               <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;" onclick="gtEditSetup()">Edit Game Setup</button>
-              <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;" onclick="gtCancelSetup()">Cancel</button>
+              <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="gtCancelSetup()">Cancel</button>
             </div>
           </div>
           <!-- KO Duplicate: player assignment -->
@@ -1325,7 +1326,7 @@
             </div>
             <div id="gt-dup-boards-rows"></div>
             <button id="gt-dup-calc-btn" class="btn-analyze" style="width:100%;margin-top:10px;font-size:0.88rem;padding:10px;display:none;" onclick="dupCalcAll()">Calculate IMPs</button>
-            <button class="btn-clear" style="width:100%;margin-top:8px;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="gtCancelGame()">Cancel Game &amp; Edit Setup</button>
+            <button class="btn-clear" style="width:100%;margin-top:8px;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="gtCancelGame()">Cancel Game &amp; Edit Setup</button>
           </div>
           <!-- KO Duplicate: results -->
           <div id="gt-dup-results-card" class="match-card" style="display:none;">
@@ -1347,7 +1348,7 @@
               </div>
             </div>
             <div id="gt-summary"></div>
-            <button class="btn-clear" style="width:100%;margin-top:8px;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="gtCancelGame()">Cancel Game &amp; Edit Setup</button>
+            <button class="btn-clear" style="width:100%;margin-top:8px;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="gtCancelGame()">Cancel Game &amp; Edit Setup</button>
             <div id="gt-completed-banner" style="display:none;margin-top:8px;padding:10px;background:#e8f5e9;border:1px solid #27ae60;border-radius:6px;text-align:center;">
               <div style="color:#27ae60;font-weight:700;font-size:0.9rem;">Game Complete</div>
             </div>
@@ -5658,6 +5659,7 @@
       _dupSharedMatch=m;
       _dupSharedRole=m.team1_uid===currentUser?.id?'team1':'team2';
       document.getElementById('dup-team-title').textContent=m.name;
+      _dupSharedShowCancelBtn(false);
       if(m.completed){
         _dupSharedRenderFullResults(m);
         document.getElementById('dup-shared-results-card').style.display='';
@@ -5671,6 +5673,7 @@
 
     function dupSharedExitToNew() {
       _dupSharedMatch = null; _dupSharedRole = null;
+      _dupSharedShowCancelBtn(false);
       ['dup-admin-card','dup-admin-match-card','dup-shared-results-card'].forEach(id=>{
         const el=document.getElementById(id); if(el) el.style.display='none';
       });
@@ -5879,6 +5882,31 @@
       await dupSharedOpenAdminMatch(_dupSharedMatch.id);
     }
 
+    function _dupSharedShowCancelBtn(show) {
+      const el = document.getElementById('dup-team-cancel-btn');
+      if (el) el.style.display = show ? '' : 'none';
+    }
+
+    // Cancel an in-progress shared match: delete it and reopen Create Match pre-filled
+    async function dupSharedCancelMatch() {
+      const m = _dupSharedMatch;
+      if (!m) return;
+      if (!confirm(`Cancel "${m.name}"?\n\nThe match is deleted for both captains and all entered scores are lost.\n\nYou will go back to Create Match with the same settings so you can edit them.`)) return;
+      const { data, error } = await sb.from('dup_matches').delete().eq('id', m.id).select('id');
+      if (error) { alert('Could not cancel match: ' + error.message); return; }
+      if (!data || !data.length) { alert('Could not cancel match: you do not have permission to delete it.'); return; }
+      const isTeam1 = m.team1_uid === currentUser?.id;
+      dupSharedExitToNew();
+      const set = (id, v) => { const el = document.getElementById(id); if (el && v != null && v !== '') el.value = v; };
+      set('dup-new-name', m.name);
+      set('dup-new-rounds', m.total_rounds);
+      set('dup-new-boards', m.boards);
+      set('dup-new-myteam', isTeam1 ? m.team1_name : m.team2_name);
+      set('dup-new-otherteam', isTeam1 ? m.team2_name : m.team1_name);
+      document.getElementById('dup-new-otheremail')?.focus();
+      showToast('Match cancelled. Edit the setup and press Create Match.', 'ok', 4000);
+    }
+
     async function dupSharedAdminDelete() {
       if(!_dupSharedMatch) return;
       if(!confirm(`Delete "${_dupSharedMatch.name}"? This cannot be undone.`)) return;
@@ -5906,6 +5934,7 @@
       document.getElementById('dup-team-submit-btn').style.display='none';
       document.getElementById('dup-team-card').style.display='';
       document.getElementById('dup-shared-results-card').style.display='none';
+      _dupSharedShowCancelBtn(false);
       if(!active){
         const now=new Date();
         const mon=now.toLocaleString('en-US',{month:'short'});
@@ -5952,6 +5981,7 @@
       _dupSharedSeq = _dupSharedGetSeq(m.boards, role);
       _dupSharedLocalScores = myMap;
       document.getElementById('dup-team-submit-btn').style.display = 'none';
+      _dupSharedShowCancelBtn(!m.completed);
       const h = Math.floor(m.boards / 2);
       const otherScores = role === 'team1' ? m.team2_scores : m.team1_scores;
       const otherDone = (otherScores || []).length;
@@ -6413,7 +6443,7 @@
         `<button class="btn-analyze" style="width:100%;font-size:0.85rem;padding:9px;margin-top:10px;" id="mit-create-btn" onclick="mitSharedCreate()">Create Game</button>`+
         `<div style="display:flex;gap:6px;margin-top:6px;">`+
           `<button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;" onclick="mitSharedEditSetup()">Edit Game Setup</button>`+
-          `<button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;" onclick="mitSharedCancelSetup()">Cancel</button>`+
+          `<button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;background:#fdecea;font-weight:600;" onclick="mitSharedCancelSetup()">Cancel</button>`+
         `</div>`;
       card.innerHTML = html;
       // Restore pair names / emails typed before "Edit Game Setup"

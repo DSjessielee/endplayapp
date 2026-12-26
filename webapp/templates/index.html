@@ -911,6 +911,10 @@
                 <button class="btn-analyze" style="width:100%;font-size:0.88rem;padding:10px;" onclick="mitchellSaveEdit()">Save Edit</button>
                 <button class="btn-clear" style="font-size:0.75rem;padding:7px;" onclick="mitchellCancelEdit()">Cancel Edit</button>
               </div>
+              <div id="mit-setup-edit-btns" style="display:none;gap:6px;">
+                <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px;" onclick="mitchellEditSetup()">Edit Game Setup</button>
+                <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="mitchellCancelSetup()">Cancel Game</button>
+              </div>
               <div style="display:flex;gap:6px;">
                 <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px;" onclick="openSaveMatchModal('mitchell')">Save</button>
                 <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px;" onclick="mitchellNewGame()">New Game</button>
@@ -998,8 +1002,8 @@
             <div class="match-input-row">
               <label># of teams:</label>
               <input type="number" id="sw-count" class="match-num" min="2" max="32" value="8" />
-              <button class="btn-analyze" style="font-size:0.82rem;padding:7px 14px;" onclick="swSetupTeams()">Set Up Teams</button>
-              <button class="btn-clear" style="font-size:0.8rem;padding:7px 10px;" onclick="openLoadGame('swiss')">Load Previous</button>
+              <button class="btn-analyze" id="sw-setup-btn" style="font-size:0.82rem;padding:7px 14px;" onclick="swSetupTeams()">Set Up Teams</button>
+              <button class="btn-clear" id="sw-load-btn" style="font-size:0.8rem;padding:7px 10px;" onclick="openLoadGame('swiss')">Load Previous</button>
             </div>
             <div id="sw-preset-row" style="display:none;margin-top:8px;border-top:1px solid #e8f0f8;padding-top:8px;">
               <div style="font-size:0.78rem;color:#667;margin-bottom:4px;">Load Team Preset:</div>
@@ -1023,6 +1027,10 @@
                 <input type="number" id="sw-rounds" class="match-num" min="1" max="20" placeholder="e.g. 5" />
               </div>
               <button class="btn-analyze" style="margin-top:8px;width:100%;font-size:0.88rem;padding:10px;" onclick="swStartTournament()">Start Tournament</button>
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;" onclick="swEditSetup()">Edit Game Setup</button>
+                <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;" onclick="swCancelSetup()">Cancel</button>
+              </div>
             </div>
           </div>
 
@@ -1120,7 +1128,7 @@
             <div class="match-input-row">
               <label># of teams:</label>
               <input type="number" id="rr-count" class="match-num" min="3" max="32" value="6" />
-              <button class="btn-analyze" style="font-size:0.82rem;padding:7px 14px;" onclick="rrSetupTeams()">Set Up Teams</button>
+              <button class="btn-analyze" id="rr-setup-btn" style="font-size:0.82rem;padding:7px 14px;" onclick="rrSetupTeams()">Set Up Teams</button>
             </div>
             <div id="rr-team-list" style="display:none;">
               <div style="font-size:0.8rem;color:#667;margin:6px 0 4px;">Team names (editable):</div>
@@ -1136,6 +1144,10 @@
                 </select>
               </div>
               <button class="btn-analyze" style="margin-top:8px;width:100%;font-size:0.88rem;padding:10px;" onclick="rrStartTournament()">Start Tournament</button>
+              <div style="display:flex;gap:6px;margin-top:6px;">
+                <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;" onclick="rrEditSetup()">Edit Game Setup</button>
+                <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;" onclick="rrCancelSetup()">Cancel</button>
+              </div>
             </div>
           </div>
           <div id="rr-active" style="display:none;" class="swiss-section">
@@ -1271,8 +1283,8 @@
               <input type="number" id="gt-boards" class="match-num" min="4" max="28" placeholder="e.g. 8" />
             </div>
             <div style="display:flex;gap:6px;margin-top:4px;">
-              <button class="btn-analyze" style="flex:2;font-size:0.88rem;padding:10px;" onclick="gtSetupTeams()">Set Up Teams</button>
-              <button class="btn-clear" style="flex:1;font-size:0.82rem;padding:9px;" onclick="openLoadGame('ko')">Load Previous</button>
+              <button class="btn-analyze" id="gt-setup-btn" style="flex:2;font-size:0.88rem;padding:10px;" onclick="gtSetupTeams()">Set Up Teams</button>
+              <button class="btn-clear" id="gt-load-btn" style="flex:1;font-size:0.82rem;padding:9px;" onclick="openLoadGame('ko')">Load Previous</button>
             </div>
           </div>
           <div id="gt-teams-card" class="match-card" style="display:none;">
@@ -1289,6 +1301,10 @@
               </div>
             </div>
             <button class="btn-analyze" style="margin-top:8px;width:100%;font-size:0.88rem;padding:10px;" onclick="gtStartGame()">Start Game</button>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;" onclick="gtEditSetup()">Edit Game Setup</button>
+              <button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;" onclick="gtCancelSetup()">Cancel</button>
+            </div>
           </div>
           <!-- KO Duplicate: player assignment -->
           <div id="gt-dup-players-card" class="match-card" style="display:none;">
@@ -2785,9 +2801,86 @@
       } else {
         if (count < 4 || count % 2 !== 0) { alert('Standard Swiss requires an even number of teams (4, 6, 8 …).'); return; }
       }
-      swBuildTeamRows(count);
+      swBuildTeamRows(count, swCollectNames());
       document.getElementById('sw-team-list').style.display = '';
+      _setupLock(SW_SETUP_IDS, true);
       dbRefreshPresets('sw');
+    }
+
+    // ---- Game setup: Edit Game Setup / Cancel ----
+    function _defaultGameName() {
+      const now = new Date();
+      const ampm = now.getHours()<12?'AM':'PM';
+      return `${String(now.getFullYear()).slice(2)}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${ampm}`;
+    }
+    function _setupLock(ids, locked) {
+      ids.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = locked; });
+    }
+    const SW_SETUP_IDS = ['sw-name','sw-count','sw-setup-btn','sw-load-btn'];
+    const RR_SETUP_IDS = ['rr-name','rr-count','rr-setup-btn'];
+    const GT_SETUP_IDS = ['gt-name','gt-teams','gt-rounds','gt-boards','gt-setup-btn','gt-load-btn'];
+
+    function swEditSetup() {
+      document.getElementById('sw-team-list').style.display = 'none';
+      _setupLock(SW_SETUP_IDS, false);
+      document.getElementById('sw-name').focus();
+    }
+    function swCancelSetup() {
+      swEditSetup();
+      document.getElementById('sw-name').value = _defaultGameName();
+      document.getElementById('sw-count').value = 8;
+      document.getElementById('sw-boards').value = '';
+      document.getElementById('sw-rounds').value = '';
+      document.getElementById('sw-team-inputs').innerHTML = '';
+    }
+
+    function rrEditSetup() {
+      document.getElementById('rr-team-list').style.display = 'none';
+      _setupLock(RR_SETUP_IDS, false);
+      document.getElementById('rr-name').focus();
+    }
+    function rrCancelSetup() {
+      rrEditSetup();
+      document.getElementById('rr-name').value = _defaultGameName();
+      document.getElementById('rr-count').value = 6;
+      document.getElementById('rr-boards').value = '';
+      document.getElementById('rr-scoretype').value = 'vp';
+      document.getElementById('rr-team-inputs').innerHTML = '';
+    }
+
+    function gtEditSetup() {
+      document.getElementById('gt-teams-card').style.display = 'none';
+      _setupLock(GT_SETUP_IDS, false);
+      document.getElementById('gt-name').focus();
+    }
+    function gtCancelSetup() {
+      gtEditSetup();
+      document.getElementById('gt-name').value = _defaultGameName();
+      ['gt-teams','gt-rounds','gt-boards'].forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('gt-team-inputs').innerHTML = '';
+    }
+
+    function _mitRoundHasInput() {
+      return [...document.querySelectorAll('#mit-round-rows input, #mit-round-rows select')]
+        .some(el => el.type !== 'hidden' && el.value && el.value.trim() !== '');
+    }
+    function mitUpdateSetupBtns() {
+      const row = document.getElementById('mit-setup-edit-btns');
+      if (!row) return;
+      const show = mitchellState && !mitchellState.completed && (mitchellState.currentRound||0) === 0 && mitchellState.editingRound == null;
+      row.style.display = show ? 'flex' : 'none';
+    }
+    function mitchellEditSetup() {
+      if (_mitRoundHasInput() && !confirm('Go back to game setup? Scores entered for Round 1 will be cleared.')) return;
+      mitchellResetToSetup();   // keeps name/tables/rounds/boards in the setup fields
+      document.getElementById('mit-name').focus();
+    }
+    function mitchellCancelSetup() {
+      if (_mitRoundHasInput() && !confirm('Cancel this game? Scores entered for Round 1 will be discarded.')) return;
+      mitchellResetToSetup();
+      document.getElementById('mit-name').value = _defaultGameName();
+      ['mit-tables','mit-rounds','mit-boards'].forEach(id => { document.getElementById(id).value = ''; });
+      if (typeof updateMitchellInfo === 'function') updateMitchellInfo();
     }
 
     function swStartTournament() {
@@ -2810,6 +2903,7 @@
       }
       const scoreType = document.getElementById('team-movement')?.value || 'vp';
       swissState = { name, teams, boards, targetRounds, rounds: [], completed: false, tripleMode: isTriple, scoreType };
+      _setupLock(SW_SETUP_IDS, false);
       document.getElementById('swiss-setup-card').style.display = 'none';
       document.getElementById('swiss-active').style.display = '';
       document.getElementById('sw-game-title').textContent = name;
@@ -2823,6 +2917,7 @@
       document.getElementById('swiss-active').style.display = 'none';
       document.getElementById('swiss-setup-card').style.display = '';
       document.getElementById('sw-team-list').style.display = 'none';
+      _setupLock(SW_SETUP_IDS, false);
       document.getElementById('sw-completed-banner').style.display = 'none';
       document.getElementById('sw-edit-section').style.display = 'none';
       document.getElementById('sw-complete-btn').style.display = '';
@@ -3173,6 +3268,8 @@
         try { const { data } = await sb.from('players').select('id,name').order('name'); _dupPlayers = data||[]; } catch(e) { _dupPlayers = []; }
       }
       const c = document.getElementById('gt-team-inputs');
+      const prevVals = {};
+      c.querySelectorAll('input,select').forEach(el => { if (el.id) prevVals[el.id] = el.value; });
       c.innerHTML = '';
       const fss = 'flex:1;padding:5px;border:1px solid #a0c4d8;border-radius:4px;font-size:0.82rem;background:#f0f7fb;color:#1a1a2e;';
       for (let i = 1; i <= count; i++) {
@@ -3239,7 +3336,13 @@
           }
         }
       }
+      // Keep names/players typed before "Edit Game Setup"
+      Object.entries(prevVals).forEach(([id, v]) => {
+        const el = document.getElementById(id);
+        if (el && v !== '' && (el.tagName !== 'SELECT' || [...el.options].some(o => o.value === v))) el.value = v;
+      });
       document.getElementById('gt-teams-card').style.display = '';
+      _setupLock(GT_SETUP_IDS, true);
       dbRefreshPresets('gt');
     }
 
@@ -3256,6 +3359,7 @@
       }
       const fmtEl = document.getElementById('team-format');
       const movEl = document.getElementById('team-movement');
+      _setupLock(GT_SETUP_IDS, false);
       // KO 2-team → duplicate match flow
       if (fmtEl.value === 'ko' && count === 2) {
         const getField = (id) => {
@@ -3309,6 +3413,7 @@
       document.getElementById('gt-dup-boards-card').style.display = 'none';
       document.getElementById('gt-dup-results-card').style.display = 'none';
       document.getElementById('gt-setup-card').style.display = '';
+      _setupLock(GT_SETUP_IDS, false);
       document.getElementById('gt-completed-banner').style.display = 'none';
       document.getElementById('gt-edit-section').style.display = 'none';
       document.getElementById('gt-finish-btn').style.display = '';
@@ -3884,8 +3989,10 @@
     function rrSetupTeams() {
       const count = parseInt(document.getElementById('rr-count').value) || 4;
       if (count < 3) { alert('Round Robin requires at least 3 teams.'); return; }
-      rrBuildTeamRows(count);
+      const prevNames = [...document.querySelectorAll('#rr-team-inputs input')].map(el => el.value);
+      rrBuildTeamRows(count, prevNames);
       document.getElementById('rr-team-list').style.display = '';
+      _setupLock(RR_SETUP_IDS, true);
     }
 
     function rrBuildTeamRows(count, names) {
@@ -3915,6 +4022,7 @@
       }
       const schedule = generateRRSchedule(teams);
       rrState = { name, teams, boards, scoreType, schedule, currentRound: 0, completed: false };
+      _setupLock(RR_SETUP_IDS, false);
       document.getElementById('rr-setup-card').style.display = 'none';
       document.getElementById('rr-team-list').style.display = 'none';
       document.getElementById('rr-active').style.display = '';
@@ -4092,6 +4200,7 @@
       document.getElementById('rr-active').style.display = 'none';
       document.getElementById('rr-setup-card').style.display = '';
       document.getElementById('rr-team-list').style.display = 'none';
+      _setupLock(RR_SETUP_IDS, false);
       document.getElementById('rr-completed-banner').style.display = 'none';
       document.getElementById('rr-complete-btn').style.display = '';
       document.getElementById('rr-finish-btn').style.display = '';
@@ -4432,6 +4541,7 @@
     function mitchellRenderRound(roundIdx) {
       const { tables, rounds, bpr, currentRound } = mitchellState;
       const r = roundIdx !== undefined ? roundIdx : currentRound;
+      mitUpdateSetupBtns();
       if (roundIdx === undefined) {
         document.getElementById('mit-round-label').textContent = `Round ${r+1} of ${rounds}`;
         document.getElementById('mit-complete-btn').style.display = '';
@@ -4748,12 +4858,14 @@
       document.getElementById('mit-results-card').style.display = 'none';
       document.getElementById('mit-history-card').style.display = 'none';
       document.getElementById('mitchell-setup').style.display = '';
+      mitUpdateSetupBtns();
       mitchellLoadGames();
     }
 
     function mitchellRenderHistory() {
       const { tables, bpr, scores, currentRound } = mitchellState;
       const card = document.getElementById('mit-history-card');
+      mitUpdateSetupBtns();
       if (currentRound === 0) { card.style.display = 'none'; return; }
       card.style.display = '';
       let html = '';
@@ -6094,6 +6206,7 @@
     function mitSharedOpen() {
       if (!currentUser) { showAuthModal(); return; }
       _mitMoveType = document.getElementById('pair-movement')?.value || 'mitchell';
+      _mitSharedPairsDraft = null;
       document.getElementById('mitchell-setup').style.display = 'none';
       const active = document.getElementById('mitchell-active');
       if (active) active.style.display = 'none';
@@ -6134,7 +6247,7 @@
       }
     }
 
-    function mitSharedShowCreate() {
+    function mitSharedShowCreate(prefill) {
       _mitGame = null; _mitTableIdx = null;
       ['mit-dir-game-card','mit-north-card','mit-results-shared-card'].forEach(id => {
         const el = document.getElementById(id); if (el) el.style.display = 'none';
@@ -6164,7 +6277,27 @@
           `<button class="btn-analyze" style="flex:2;font-size:0.85rem;padding:9px;" onclick="mitSharedNextStep()">Next: Enter Pairs →</button>`+
           `<button class="btn-clear" style="flex:1;font-size:0.82rem;padding:9px;" onclick="mitSharedShowPrevious()">Load Previous</button>`+
         `</div>`;
+      if (prefill) {
+        const set = (id, v) => { const el = document.getElementById(id); if (el && v != null) el.value = v; };
+        set('mit-s-name', prefill.name); set('mit-s-tables', prefill.T);
+        set('mit-s-rounds', prefill.R); set('mit-s-boards', prefill.B);
+      }
     }
+
+    // Pairs step → back to the setup form, keeping what was entered
+    function mitSharedEditSetup() {
+      const v = id => document.getElementById(id)?.value;
+      const pairs = [];
+      const T = parseInt(v('mit-s-save-T')) || 0;
+      for (let t = 0; t < T; t++) pairs.push({ ns: v(`mit-s-ns-${t}`), ew: v(`mit-s-ew-${t}`), email: v(`mit-s-email-${t}`) });
+      _mitSharedPairsDraft = pairs;
+      mitSharedShowCreate({ name: v('mit-s-save-name'), T, R: v('mit-s-save-R'), B: v('mit-s-save-B') });
+    }
+    function mitSharedCancelSetup() {
+      _mitSharedPairsDraft = null;
+      mitSharedClose();
+    }
+    let _mitSharedPairsDraft = null;
 
     function mitSharedNextStep() {
       const name = document.getElementById('mit-s-name')?.value.trim();
@@ -6184,7 +6317,7 @@
       let html =
         `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <div class="match-card-title" style="margin-bottom:0;">Pairs & Contacts</div>
-          <button class="btn-clear" style="font-size:0.72rem;padding:5px 8px;" onclick="mitSharedShowCreate()">← Back</button>
+          <button class="btn-clear" style="font-size:0.72rem;padding:5px 8px;" onclick="mitSharedEditSetup()">← Back</button>
         </div>`+
         `<div style="font-size:0.78rem;color:#2a6496;margin-bottom:10px;">${name} · ${T} tables · ${R} rounds · ${B} boards/round${bsStepNote}</div>`+
         `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:0.74rem;font-weight:600;color:#667;padding:0 2px;margin-bottom:4px;"><span>N/S Pair</span><span>E/W Pair</span><span>North Email</span></div>`;
@@ -6202,8 +6335,18 @@
         `<input type="hidden" id="mit-s-save-R" value="${R}" />`+
         `<input type="hidden" id="mit-s-save-B" value="${B}" />`+
         `<input type="hidden" id="mit-s-movement" value="${_mitMoveType}" />`+
-        `<button class="btn-analyze" style="width:100%;font-size:0.85rem;padding:9px;margin-top:10px;" id="mit-create-btn" onclick="mitSharedCreate()">Create Game</button>`;
+        `<button class="btn-analyze" style="width:100%;font-size:0.85rem;padding:9px;margin-top:10px;" id="mit-create-btn" onclick="mitSharedCreate()">Create Game</button>`+
+        `<div style="display:flex;gap:6px;margin-top:6px;">`+
+          `<button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;" onclick="mitSharedEditSetup()">Edit Game Setup</button>`+
+          `<button class="btn-clear" style="flex:1;font-size:0.8rem;padding:8px;color:#c0392b;border-color:#c0392b;" onclick="mitSharedCancelSetup()">Cancel</button>`+
+        `</div>`;
       card.innerHTML = html;
+      // Restore pair names / emails typed before "Edit Game Setup"
+      (_mitSharedPairsDraft || []).forEach((p, t) => {
+        if (t >= T) return;
+        const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+        set(`mit-s-ns-${t}`, p.ns); set(`mit-s-ew-${t}`, p.ew); set(`mit-s-email-${t}`, p.email);
+      });
     }
 
     async function mitSharedCreate() {

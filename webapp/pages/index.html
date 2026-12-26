@@ -5882,6 +5882,10 @@
       await dupSharedOpenAdminMatch(_dupSharedMatch.id);
     }
 
+    // Only the captain who created the match may cancel / edit its setup
+    function _dupSharedIsCreator(m) {
+      return !!(m && currentUser && m.creator_id === currentUser.id);
+    }
     function _dupSharedShowCancelBtn(show) {
       const el = document.getElementById('dup-team-cancel-btn');
       if (el) el.style.display = show ? '' : 'none';
@@ -5891,6 +5895,7 @@
     async function dupSharedCancelMatch() {
       const m = _dupSharedMatch;
       if (!m) return;
+      if (!_dupSharedIsCreator(m)) { alert('Only the captain who set up this match can cancel it.'); return; }
       if (!confirm(`Cancel "${m.name}"?\n\nThe match is deleted for both captains and all entered scores are lost.\n\nYou will go back to Create Match with the same settings so you can edit them.`)) return;
       const { data, error } = await sb.from('dup_matches').delete().eq('id', m.id).select('id');
       if (error) { alert('Could not cancel match: ' + error.message); return; }
@@ -5981,7 +5986,7 @@
       _dupSharedSeq = _dupSharedGetSeq(m.boards, role);
       _dupSharedLocalScores = myMap;
       document.getElementById('dup-team-submit-btn').style.display = 'none';
-      _dupSharedShowCancelBtn(!m.completed);
+      _dupSharedShowCancelBtn(!m.completed && _dupSharedIsCreator(m));
       const h = Math.floor(m.boards / 2);
       const otherScores = role === 'team1' ? m.team2_scores : m.team1_scores;
       const otherDone = (otherScores || []).length;

@@ -1062,6 +1062,7 @@
                   <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px 2px;color:#27ae60;border-color:#27ae60;" id="sw-finish-btn" onclick="swFinish()">Finish</button>
                   <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px 2px;" onclick="swNewGame()">New</button>
                 </div>
+                <button class="btn-clear" style="width:100%;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="swCancelGame()">Cancel Game &amp; Edit Setup</button>
               </div>
             </div>
             <div id="sw-completed-banner" class="match-card" style="display:none;background:#e8f5e9;border-color:#27ae60;padding:12px;text-align:center;">
@@ -1178,6 +1179,7 @@
                   <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px 2px;color:#27ae60;border-color:#27ae60;" id="rr-finish-btn" onclick="rrFinish()">Finish</button>
                   <button class="btn-clear" style="flex:1;font-size:0.75rem;padding:7px 2px;" onclick="rrNewGame()">New</button>
                 </div>
+                <button class="btn-clear" style="width:100%;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="rrCancelGame()">Cancel Game &amp; Edit Setup</button>
               </div>
             </div>
             <div id="rr-completed-banner" class="match-card" style="display:none;background:#e8f5e9;border-color:#27ae60;padding:12px;text-align:center;">
@@ -1322,6 +1324,7 @@
             </div>
             <div id="gt-dup-boards-rows"></div>
             <button id="gt-dup-calc-btn" class="btn-analyze" style="width:100%;margin-top:10px;font-size:0.88rem;padding:10px;display:none;" onclick="dupCalcAll()">Calculate IMPs</button>
+            <button class="btn-clear" style="width:100%;margin-top:8px;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="gtCancelGame()">Cancel Game &amp; Edit Setup</button>
           </div>
           <!-- KO Duplicate: results -->
           <div id="gt-dup-results-card" class="match-card" style="display:none;">
@@ -1343,6 +1346,7 @@
               </div>
             </div>
             <div id="gt-summary"></div>
+            <button class="btn-clear" style="width:100%;margin-top:8px;font-size:0.75rem;padding:7px;color:#c0392b;border-color:#c0392b;" onclick="gtCancelGame()">Cancel Game &amp; Edit Setup</button>
             <div id="gt-completed-banner" style="display:none;margin-top:8px;padding:10px;background:#e8f5e9;border:1px solid #27ae60;border-radius:6px;text-align:center;">
               <div style="color:#27ae60;font-weight:700;font-size:0.9rem;">Game Complete</div>
             </div>
@@ -2816,6 +2820,85 @@
     function _setupLock(ids, locked) {
       ids.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = locked; });
     }
+    const CANCEL_GAME_MSG = 'Cancel this game? All entered scores will be discarded.\n\nYou will go back to Game Setup with the current settings and team names filled in so you can edit them.';
+    // Hidden inputs that a later "Set Up Teams" picks up as previously-entered values
+    function _setupStashInputs(containerId, values) {
+      const c = document.getElementById(containerId);
+      c.innerHTML = '';
+      Object.entries(values).forEach(([id, v]) => {
+        if (v == null || v === '') return;
+        const el = document.createElement('input');
+        el.type = 'hidden'; el.id = id; el.value = String(v);
+        c.appendChild(el);
+      });
+    }
+
+    function swCancelGame() {
+      if (!swissState) return;
+      if (!confirm(CANCEL_GAME_MSG)) return;
+      const s = swissState;
+      swissState = null;            // skip swNewGame's own confirm
+      swNewGame();
+      document.getElementById('sw-name').value = s.name || _defaultGameName();
+      document.getElementById('sw-count').value = s.teams.length;
+      document.getElementById('sw-boards').value = s.boards || '';
+      document.getElementById('sw-rounds').value = s.targetRounds || '';
+      const fmt = document.getElementById('team-format');
+      if (fmt && fmt.value !== (s.tripleMode ? 'swiss-triple' : 'swiss')) { fmt.value = s.tripleMode ? 'swiss-triple' : 'swiss'; updateTeamFormat(); }
+      if (s.scoreType) document.getElementById('team-movement').value = s.scoreType;
+      swBuildTeamRows(s.teams.length, s.teams.map(t => t.name));
+      document.getElementById('sw-team-list').style.display = 'none';
+      _setupLock(SW_SETUP_IDS, false);
+      document.getElementById('swiss-setup-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function rrCancelGame() {
+      if (!rrState) return;
+      if (!confirm(CANCEL_GAME_MSG)) return;
+      const s = rrState;
+      rrState = null;
+      rrNewGame();
+      document.getElementById('rr-name').value = s.name || _defaultGameName();
+      document.getElementById('rr-boards').value = s.boards || '';
+      document.getElementById('rr-scoretype').value = s.scoreType || 'vp';
+      rrBuildTeamRows(s.teams.length, s.teams.map(t => t.name));   // also sets rr-count
+      document.getElementById('rr-setup-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function gtCancelGame() {
+      const s = gtState, d = dupState;
+      if (!s && !d) return;
+      if (!confirm(CANCEL_GAME_MSG)) return;
+      gtNewGame(true);
+      _dupPlayers = [];
+      if (d) {
+        document.getElementById('gt-name').value = d.name || _defaultGameName();
+        document.getElementById('gt-teams').value = 2;
+        document.getElementById('gt-rounds').value = d.totalRounds || '';
+        document.getElementById('gt-boards').value = d.boards || '';
+        const pv = p => p ? (p.id != null ? p.id : p.name) : null;
+        const vals = {};
+        d.teams.forEach((t, ti) => {
+          const i = ti + 1, ns = t.players?.ns || [], ew = t.players?.ew || [];
+          vals[`gt-t${i}`] = t.name;
+          vals[`dup-setup-cap-${i}`] = pv(t.captain);
+          vals[`dup-setup-s-${i}`] = pv(ns[1]);
+          vals[`dup-setup-e-${i}`] = pv(ew[0]);
+          vals[`dup-setup-w-${i}`] = pv(ew[1]);
+        });
+        _setupStashInputs('gt-team-inputs', vals);
+      } else {
+        document.getElementById('gt-name').value = s.name || _defaultGameName();
+        document.getElementById('gt-teams').value = s.teams.length;
+        document.getElementById('gt-rounds').value = s.rounds || '';
+        document.getElementById('gt-boards').value = s.boards || '';
+        const vals = {};
+        s.teams.forEach((t, i) => { vals[`gt-t${i+1}`] = t.name; });
+        _setupStashInputs('gt-team-inputs', vals);
+      }
+      document.getElementById('gt-setup-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     const SW_SETUP_IDS = ['sw-name','sw-count','sw-setup-btn','sw-load-btn'];
     const RR_SETUP_IDS = ['rr-name','rr-count','rr-setup-btn'];
     const GT_SETUP_IDS = ['gt-name','gt-teams','gt-rounds','gt-boards','gt-setup-btn','gt-load-btn'];
@@ -3403,8 +3486,8 @@
         `<div style="font-size:0.82rem;line-height:1.8;">${teams.map((t,i)=>`${i+1}.&nbsp;${t.name}`).join('&emsp;')}</div>`;
     }
 
-    function gtNewGame() {
-      if (!confirm('Start a new game? Current data will be lost.')) return;
+    function gtNewGame(skipConfirm) {
+      if (skipConfirm !== true && !confirm('Start a new game? Current data will be lost.')) return;
       gtState = null; dupState = null;
       localClearState('gt');
       document.getElementById('gt-active').style.display = 'none';
